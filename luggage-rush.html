@@ -125,6 +125,10 @@
     ================================================================= -->
     <section id="screen-l3" class="level-screen">
       <div class="l3-layout">
+                <div class="l3-bag-mini-bar" aria-label="Your Luggage Colors">
+          <span class="l3-bag-mini-title">Your Bags:</span>
+          <div id="l3-bag-visuals" class="l3-bag-mini-list"></div>
+        </div>
         <div class="canvas-box" id="l3-canvas-box">
           <canvas id="l3-canvas"></canvas>
           <div id="l3-toast" class="floating-toast">Drag the traveler with your mouse to move between Terminal 1 locations!</div>
@@ -137,10 +141,7 @@
           </div>
         </div>
 
-        <aside class="luggage-preview-card" aria-label="Your Luggage Colors">
-          <div style="font-size:0.76rem;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Your Bags This Flight</div>
-          <div id="l3-bag-visuals" style="width:100%;display:flex;flex-direction:column;gap:12px;"></div>
-        </aside>
+
       </div>
     </section>
 
