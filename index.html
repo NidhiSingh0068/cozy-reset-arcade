@@ -2,289 +2,248 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#eaf5ff" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Vacation Airport Luggage Rush</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
-  <link rel="stylesheet" href="./css/style.css" />
-  <!-- Non-blocking Ad Script Placeholder (replace ca-pub-XXXXXXXXXX in production) -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous" onerror="window.__adsBlocked=true"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cozy Reset Arcade</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --text: #2c2825;
+      --muted: #6f675e;
+      --accent: #e07a5f;
+      --accent-hover: #c96247;
+      --border: #e5ddd2;
+      --ad-bg: #efeae2;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* Ad Placeholder Blocks */
+    .ad-slot {
+      background: var(--ad-bg);
+      border: 1px dashed #c8bfb2;
+      border-radius: var(--radius);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .ad-banner {
+      width: 100%;
+      min-height: 90px; /* Standard Leaderboard / Responsive Banner */
+      padding: 12px;
+    }
+    .ad-sidebar {
+      width: 100%;
+      min-height: 250px; /* Standard 300x250 Medium Rectangle */
+      padding: 16px;
+    }
+    .ad-inline {
+      grid-column: 1 / -1;
+      min-height: 100px;
+      padding: 16px;
+      margin-bottom: 0;
+    }
+
+    /* Main Layout (Games + Sidebar Ad on Desktop) */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr 300px;
+        align-items: start;
+      }
+    }
+
+    /* Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .game-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(44, 40, 37, 0.08);
+    }
+
+    .game-thumb {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, #f3e8d8, #e6dfd3);
+    }
+
+    .game-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .game-body h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+    .game-body p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .btn-start {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-start:hover {
+      background: var(--accent-hover);
+    }
+    .btn-disabled {
+      background: #cfc6ba;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 24px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Global Top HUD -->
-  <header class="hud-bar">
-    <div class="hud-row">
-      <div class="brand-group">
-        <div class="brand-logo">
-          <span class="logo-icon">✈️</span>
-          <span>Vacation Airport Luggage Rush</span>
-        </div>
-        <span id="hud-level-pill" class="level-pill">Level 1 · Packing Rush</span>
-      </div>
-
-      <div class="metrics-group">
-        <div id="hud-timer-pill" class="timer-pill" aria-live="polite">
-          <span>⏱️</span>
-          <span id="hud-timer-label" class="timer-label">Time</span>
-          <span id="hud-timer-val" class="timer-val">01:00</span>
-        </div>
-        <div class="stat-pill">🏆 <span id="hud-score">0</span></div>
-        <div class="stat-pill" id="hud-budget-pill" style="display:none;">💰 $<span id="hud-budget">250</span></div>
-        <div class="stat-pill" id="hud-stress-pill" style="display:none;">😰 <span id="hud-stress">0</span>%</div>
-        <button id="btn-pause" class="btn" type="button">⏸️ Pause</button>
-        <button id="btn-sound" class="btn" type="button" aria-pressed="false">🔊 Sound</button>
-        <button id="btn-restart" class="btn" type="button">↻ Restart</button>
-        <div id="hud-prev-scores" class="prev-scores-pill" aria-label="Previous two players scores">🏅 Last 2: —</div>
-        <button id="btn-hud-exit" class="btn-exit-red" type="button" aria-label="Exit Game">✕ Exit</button>
-      </div>
-    </div>
-
-    <!-- Contextual Sub-HUD (Checklist for L1 / Distance for L2 / 1-9 Checkpoints for L3) -->
-    <div id="sub-hud" class="sub-hud"></div>
+  <header>
+    <h1>Cozy Reset Arcade</h1>
+    <p>Pick a quick game to unwind and reset your mind.</p>
   </header>
 
-  <!-- Main Game Stage -->
-  <main class="stage">
+  <main class="container">
+    <!-- Top Banner Ad Slot (replace contents with AdSense snippet later) -->
+    <div class="ad-slot ad-banner" id="ad-top-banner">
+      Ad Space — Top Banner (728×90 / Responsive)
+    </div>
 
-    <!-- =================================================================
-         LEVEL 1: PACKING RUSH (NO VISIBLE WEIGHT BAR — DIEGETIC CUES ONLY)
-    ================================================================= -->
-    <section id="screen-l1" class="level-screen active">
-      <div class="l1-banner">
-        <div class="l1-vibe-meter">
-          <span>🧳</span>
-          <span id="l1-hint-text">Pack all 6 essentials! Add bonus items for higher score—judge heaviness by feel &amp; sound (true weight is revealed at the airport!).</span>
-          <span id="l1-mult-badge" class="l1-mult-badge">Multiplier: x1.0</span>
-        </div>
-        <button id="btn-l1-finish" class="btn green" type="button" disabled>🚕 Zip Suitcase &amp; Call Cab!</button>
-      </div>
+    <div class="layout">
+      <!-- Game Cards Section -->
+      <section class="games-grid" aria-label="Games">
 
-      <div class="l1-grid">
-        <div class="card-panel">
-          <div class="panel-top">
-            <h2>🧳 Suitcase &amp; 👜 Mandatory Handbag</h2>
-            <span class="panel-sub" id="l1-packed-count">0 items packed · Tap item in bag to remove</span>
+        <!-- Game 1: Active -->
+        <article class="game-card">
+          <div class="game-thumb">✈️</div>
+          <div class="game-body">
+            <h2>Vacation Airport Luggage Rush</h2>
+            <p>Pack your essentials, balance the weight, and beat the clock to catch your flight.</p>
+            <a class="btn-start" href="luggage-rush.html">Start Game</a>
           </div>
-          <div class="bag-tabs">
-            <button id="btn-bag-suitcase" class="bag-tab-btn active-suitcase" type="button">🧳 Packing: Checked Suitcase</button>
-            <button id="btn-bag-handbag" class="bag-tab-btn" type="button">👜 Packing: Cabin Handbag</button>
+        </article>
+
+        <!-- Game 2: Coming Soon Placeholder -->
+        <article class="game-card">
+          <div class="game-thumb">🍵</div>
+          <div class="game-body">
+            <h2>Game 2 (Coming Soon)</h2>
+            <p>Add your next cozy game here when it's ready.</p>
+            <a class="btn-start btn-disabled" href="#">Coming Soon</a>
           </div>
-          <div class="dual-bags-col">
-            <div class="suitcase-wrap" style="padding-top:16px;">
-              <div class="sc-handle" aria-hidden="true" style="height:20px;"></div>
-              <div id="l1-suitcase-shell" class="suitcase-shell bag-selected">
-                <div id="l1-suitcase-drop" class="suitcase-interior"></div>
-                <div id="l1-strain-tag" class="sc-strain-tag">🪶 Roomy &amp; Light</div>
-              </div>
-            </div>
-            <div id="l1-handbag-shell" class="handbag-shell">
-              <div id="l1-handbag-drop" class="handbag-interior"></div>
-              <div id="l1-handbag-tag" class="handbag-tag">👜 Cabin Handbag (0/5)</div>
-            </div>
+        </article>
+
+        <!-- In-feed Ad Slot between rows -->
+        <div class="ad-slot ad-inline" id="ad-in-feed">
+          Ad Space — In-Feed Banner
+        </div>
+
+        <!-- Game 3: Coming Soon Placeholder -->
+        <article class="game-card">
+          <div class="game-thumb">🧩</div>
+          <div class="game-body">
+            <h2>Game 3 (Coming Soon)</h2>
+            <p>Add your next cozy game here when it's ready.</p>
+            <a class="btn-start btn-disabled" href="#">Coming Soon</a>
           </div>
-          <button id="btn-l1-conclude" class="btn primary" type="button" style="width:100%;padding:11px 16px;font-size:0.92rem;margin-top:2px;" disabled>🔒 Pack All Suitcase &amp; Handbag Items</button>
-        </div>
+        </article>
 
-        <div class="card-panel">
-          <div class="panel-top">
-            <h2>🛏️ Bedroom Packing Table</h2>
-            <span class="panel-sub">Drag into suitcase or tap to pack</span>
-          </div>
-          <div id="l1-bedroom-tray" class="bedroom-tray"></div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- =================================================================
-         LEVEL 2: RUSH TO TERMINAL 1 (FAST CAB COMMUTE)
-    ================================================================= -->
-    <section id="screen-l2" class="level-screen">
-      <div class="canvas-box" id="l2-canvas-box">
-        <canvas id="l2-canvas"></canvas>
-        <div id="l2-toast" class="floating-toast">Steer with ← / →, A / D, or tap lanes! Grab 🟢 Green-Light Shortcuts &amp; ⏱️ Time Boosts!</div>
-      </div>
-      <div class="controls-bar">
-        <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:200px;">
-          <span style="font-size:0.8rem;font-weight:800;">🚕 Terminal 1: <span id="l2-dist-val">5.50 km</span></span>
-          <div class="progress-track"><div id="l2-dist-fill" class="progress-fill"></div></div>
-          <span style="font-size:0.74rem;font-weight:900;padding:3px 9px;border-radius:999px;background:#1e293b;color:#fde68a;" id="l2-zone-val">🏙️ CITY</span>
-          <span style="font-size:0.8rem;font-weight:800;color:var(--teal-dark);" id="l2-speed-val">92 km/h</span>
+      <!-- Sidebar Ad Column -->
+      <aside aria-label="Sponsored">
+        <div class="ad-slot ad-sidebar" id="ad-sidebar-1">
+          Ad Space — Sidebar (300×250)
         </div>
-        <div style="display:flex;gap:8px;">
-          <button id="btn-l2-left" class="btn" type="button">⬅️ Left</button>
-          <button id="btn-l2-right" class="btn" type="button">Right ➡️</button>
+        <div class="ad-slot ad-sidebar" id="ad-sidebar-2">
+          Ad Space — Sidebar (300×250)
         </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         LEVEL 3: TERMINAL 1 AIRPORT HUSTLE (9 SEQUENTIAL CHECKPOINTS)
-    ================================================================= -->
-    <section id="screen-l3" class="level-screen">
-      <div class="l3-layout">
-        <div class="canvas-box" id="l3-canvas-box">
-          <canvas id="l3-canvas"></canvas>
-          <div id="l3-toast" class="floating-toast">Drag the traveler with your mouse to move between Terminal 1 locations!</div>
-          <div id="l3-zone-action-box" class="zone-action-box">
-            <div class="station-header" style="padding-bottom:5px;">
-              <div class="station-title" id="l3-station-title" style="font-size:0.9rem;">🚕 1. Terminal 1 Drop-off</div>
-              <span class="station-step-tag" id="l3-step-tag">Step 1 / 11</span>
-            </div>
-            <div id="l3-station-body" class="station-body"></div>
-          </div>
-        </div>
-
-        <aside class="luggage-preview-card" aria-label="Your Luggage Colors">
-          <div style="font-size:0.76rem;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Your Bags This Flight</div>
-          <div id="l3-bag-visuals" style="width:100%;display:flex;flex-direction:column;gap:12px;"></div>
-        </aside>
-      </div>
-    </section>
-
+      </aside>
+    </div>
   </main>
 
-  <!-- Floating Drag Ghost -->
-  <div id="drag-ghost" class="pack-card"></div>
+  <footer>
+    © 2026 Cozy Reset Arcade · Built for quick cozy breaks
+  </footer>
 
-  <!-- Confetti Overlay -->
-  <canvas id="confetti-canvas"></canvas>
-
-  <!-- ===================================================================
-       START SCREEN MODAL
-  =================================================================== -->
-  <div id="start-modal" class="modal-backdrop open" role="dialog" aria-modal="true" aria-labelledby="start-heading">
-    <div class="modal-card">
-      <div class="modal-hero">
-        <div>
-          <div id="start-flight-eyebrow" class="modal-eyebrow">✈️ Flight VR-408 · BALI · Boarding Soon</div>
-          <h2 id="start-heading">Vacation Airport Luggage Rush</h2>
-        </div>
-        <span style="font-size:2.2rem;">🧳</span>
-      </div>
-      <div class="modal-body">
-        <div class="note-box">
-          Pack your suitcase without a weight meter, dodge rush-hour traffic to Terminal 1, and sprint through all 9 airport checkpoints before your gate closes!
-        </div>
-        <div class="three-col">
-          <div class="mini-box">
-            <strong>1. Packing Rush</strong>
-            No weight bar! Judge heaviness by size, thud &amp; bulge. Extra items boost score—but risk overweight fees!
-          </div>
-          <div class="mini-box">
-            <strong>2. Cab Commute</strong>
-            Weave through city traffic and grab green-light shortcuts &amp; time boosts to reach Terminal 1.
-          </div>
-          <div class="mini-box">
-            <strong>3. Terminal Hustle</strong>
-            9 checkpoints: curb drop-off, cart, FIDS, mystery weight reveal, boarding pass, check-in &amp; security trays!
-          </div>
-        </div>
-        <div class="user-input-row">
-          <label for="player-name-input">Traveler Name (for Leaderboard)</label>
-          <input id="player-name-input" class="user-input" type="text" maxlength="18" placeholder="Enter your username..." autocomplete="off" />
-        </div>
-        <div class="lb-box">
-          <div class="lb-title">🏆 Recent Leaderboard (Last 3 Players)</div>
-          <div id="start-leaderboard" class="lb-list"></div>
-        </div>
-        <div class="modal-actions">
-          <button id="btn-play" class="btn primary" type="button">🚀 PLAY FULL RUSH (02:10 CLOCK)</button>
-        </div>
-</div>
-    </div>
-  </div>
-
-  <!-- ===================================================================
-       LEVEL TRANSITION MODAL
-  =================================================================== -->
-  <div id="transition-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-hero">
-        <div>
-          <div class="modal-eyebrow" id="trans-eyebrow">Level Complete</div>
-          <h2 id="trans-title">Suitcase Zipped!</h2>
-        </div>
-        <span style="font-size:2.1rem;" id="trans-icon">🚕</span>
-      </div>
-      <div class="modal-body">
-        <div class="note-box" id="trans-note"></div>
-        <div class="summary-grid" id="trans-stats"></div>
-        <div class="modal-actions">
-          <button id="btn-trans-next" class="btn primary" type="button">Continue →</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================
-       PAUSE MODAL
-  =================================================================== -->
-  <div id="pause-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card" style="max-width:380px;">
-      <div class="modal-hero">
-        <div>
-          <div class="modal-eyebrow">Game Paused</div>
-          <h2>Take a Breather</h2>
-        </div>
-        <span style="font-size:1.9rem;">⏸️</span>
-      </div>
-      <div class="modal-body">
-        <p style="margin:0;font-size:0.88rem;color:var(--muted);">Timers and airport traffic are paused. Ready to jump back in?</p>
-        <div class="modal-actions">
-          <button id="btn-resume" class="btn primary" type="button">▶️ Resume</button>
-          <button id="btn-pause-restart" class="btn" type="button">↻ Restart</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================
-       WIN / LOSE SUMMARY MODAL
-  =================================================================== -->
-  <div id="end-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-hero" id="end-hero">
-        <div>
-          <div class="modal-eyebrow" id="end-eyebrow">Flight Result</div>
-          <h2 id="end-title">Boarded on Time!</h2>
-        </div>
-        <span style="font-size:2.2rem;" id="end-icon">🛫</span>
-      </div>
-      <div class="modal-body">
-        <div class="note-box" id="end-desc"></div>
-        <div class="summary-grid">
-          <div class="sum-cell">
-            <div class="sum-val" id="end-score">0</div>
-            <div class="sum-lbl">Final Score</div>
-          </div>
-          <div class="sum-cell">
-            <div class="sum-val" id="end-weight">0.0 / 20.0 kg</div>
-            <div class="sum-lbl">Revealed Weight vs Limit</div>
-          </div>
-          <div class="sum-cell">
-            <div class="sum-val" id="end-accuracy">Smart Packer</div>
-            <div class="sum-lbl">Packing Accuracy</div>
-          </div>
-          <div class="sum-cell">
-            <div class="sum-val" id="end-fees">$0 / 00:00</div>
-            <div class="sum-lbl">Fees Paid · Time Left</div>
-          </div>
-        </div>
-        <div class="lb-box">
-          <div class="lb-title">🏆 Recent Leaderboard (Last 3 Players)</div>
-          <div id="end-leaderboard" class="lb-list"></div>
-        </div>
-        <div class="modal-actions">
-          <button id="btn-end-again" class="btn primary" type="button">✈️ Play Again</button>
-          <button id="btn-end-exit" class="btn" type="button">🚪 Exit Game</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script defer src="./js/main.js"></script>
 </body>
 </html>
