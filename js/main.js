@@ -605,14 +605,14 @@
         const bagVis = document.getElementById("l3-bag-visuals");
         if (bagVis) {
           bagVis.innerHTML = `
-            <div class="bag-preview-item">
+            <div class="l3-bag-mini-chip">
               ${makeSuitcaseSVG(game.suitcaseColor)}
-              <div style="font-weight:900;font-size:0.86rem;">Checked Suitcase</div>
+              <span>Suitcase</span>
               <span class="bag-color-pill" style="background:${game.suitcaseColor.hex};">${game.suitcaseColor.name}</span>
             </div>
-            <div class="bag-preview-item">
+            <div class="l3-bag-mini-chip">
               ${makeHandbagSVG(game.handbagColor)}
-              <div style="font-weight:900;font-size:0.86rem;">Cabin Handbag</div>
+              <span>Handbag</span>
               <span class="bag-color-pill" style="background:${game.handbagColor.hex};">${game.handbagColor.name}</span>
             </div>
           `;
@@ -722,13 +722,13 @@
         const sPacked = Array.from(game.packedIds).map(getPackItem).filter(Boolean);
         elL1SuitcaseDrop.innerHTML = sPacked.length
           ? sPacked.map(it => `<div class="pack-card in-case" data-pack-id="${it.id}" data-in-bag="suitcase"><div class="pack-emoji">${it.emoji}</div></div>`).join("")
-          : `<div style="margin:auto;text-align:center;color:#64748b;font-size:0.8rem;font-weight:700;">🧳 Checked Suitcase — Drop or tap items to pack here</div>`;
+          : `<div class="l1-empty-bag-visual" style="margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;">${makeSuitcaseSVG(game.suitcaseColor)}<span style="color:#475569;font-size:0.74rem;font-weight:800;">Checked Suitcase</span></div>`;
 
         // Render Mandatory Handbag Contents (icons only)
         const hPacked = Array.from(game.handbagIds).map(getPackItem).filter(Boolean);
         elL1HandbagDrop.innerHTML = hPacked.length
           ? hPacked.map(it => `<div class="pack-card in-case" data-pack-id="${it.id}" data-in-bag="handbag"><div class="pack-emoji">${it.emoji}</div></div>`).join("")
-          : `<div style="margin:auto;text-align:center;color:#9d174d;font-size:0.78rem;font-weight:700;">👜 Cabin Handbag — Drop or tap items to pack here</div>`;
+          : `<div class="l1-empty-bag-visual" style="margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;">${makeHandbagSVG(game.handbagColor)}<span style="color:#9d174d;font-size:0.74rem;font-weight:800;">Cabin Handbag</span></div>`;
 
         // Render Shuffled 30-Item Shelf (icons only — no name, no points, no badges)
         const unpacked = game.l1ShelfOrder
