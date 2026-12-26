@@ -572,6 +572,7 @@
             l3Canvas.height = Math.round(r.height * dpr);
             l3Ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           }
+          requestAnimationFrame(positionL3ActionBox);
         }
       }
 
@@ -1430,36 +1431,83 @@
         elL3ZoneBox.classList.toggle("wide-box", s === 5 || s === 9 || s === 10 || (s === 6 && game.l3.scaleRevealed && !game.l3.scaleCleared));
 
         const target = getActiveL3TargetZone();
+        const atZone = isPlayerNearZone(target, 68);
+
         const zoneCx = (target.x / 640) * boxW;
-        const zoneTop = ((target.y - 28) / 420) * boxH;
-        const zoneBottom = ((target.y + 28) / 420) * boxH;
+        const zoneCy = (target.y / 420) * boxH;
+        const zoneHalfW = (58 / 640) * boxW;
+        const zoneHalfH = (32 / 420) * boxH;
+        const zRect = {
+          l: zoneCx - zoneHalfW,
+          r: zoneCx + zoneHalfW,
+          t: zoneCy - zoneHalfH,
+          b: zoneCy + zoneHalfH
+        };
 
-        const panelW = elL3ZoneBox.offsetWidth || 310;
-        const panelH = elL3ZoneBox.offsetHeight || 150;
-        const margin = 10;
-        const gap = 10;
-        const toastSafeTop = 44;
+        const playerPx = (game.l3.playerX / 640) * boxW;
+        const playerPy = (game.l3.playerY / 420) * boxH;
+        const pRect = {
+          l: playerPx - 28,
+          r: playerPx + 28,
+          t: playerPy - 38,
+          b: playerPy + 26
+        };
 
-        let left = zoneCx - panelW / 2;
-        left = Math.max(margin, Math.min(boxW - panelW - margin, left));
+        const margin = 8;
+        const gap = 8;
+        const toastSafeTop = 10;
+        const toastSafeBottom = 46; // keep clear of bottom floating toast bar
 
-        const spaceAbove = zoneTop - gap - toastSafeTop;
-        const spaceBelow = boxH - margin - (zoneBottom + gap);
+        const panelW = Math.min(elL3ZoneBox.offsetWidth || 300, boxW - margin * 2);
+        const panelH = Math.min(elL3ZoneBox.offsetHeight || 130, boxH - margin * 2);
 
-        let top;
-        if (spaceAbove >= panelH) {
-          top = zoneTop - gap - panelH;
-        } else if (spaceBelow >= panelH) {
-          top = zoneBottom + gap;
-        } else if (spaceAbove >= spaceBelow) {
-          top = Math.max(margin, zoneTop - gap - panelH);
-        } else {
-          top = Math.min(boxH - panelH - margin, zoneBottom + gap);
+        function clampPos(x, y) {
+          return {
+            x: Math.max(margin, Math.min(boxW - panelW - margin, x)),
+            y: Math.max(toastSafeTop, Math.min(boxH - panelH - toastSafeBottom, y))
+          };
         }
-        top = Math.max(margin, Math.min(boxH - panelH - margin, top));
 
-        elL3ZoneBox.style.left = `${Math.round(left)}px`;
-        elL3ZoneBox.style.top = `${Math.round(top)}px`;
+        function overlapArea(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2) {
+          const ox = Math.max(0, Math.min(ax2, bx2) - Math.max(ax1, bx1));
+          const oy = Math.max(0, Math.min(ay2, by2) - Math.max(ay1, by1));
+          return ox * oy;
+        }
+
+        const candidates = [
+          // 1. Directly above target (preferred)
+          { ...clampPos(zoneCx - panelW / 2, zRect.t - gap - panelH), pref: 0 },
+          // 2. Directly below target
+          { ...clampPos(zoneCx - panelW / 2, zRect.b + gap), pref: 15 },
+          // 3. Bottom-left / Bottom-right corners (great when target is top & player is center/FIDS)
+          { ...clampPos(margin, boxH - panelH - toastSafeBottom), pref: 25 },
+          { ...clampPos(boxW - panelW - margin, boxH - panelH - toastSafeBottom), pref: 25 },
+          // 4. Left / Right of target
+          { ...clampPos(zRect.l - gap - panelW, zoneCy - panelH / 2), pref: 20 },
+          { ...clampPos(zRect.r + gap, zoneCy - panelH / 2), pref: 20 },
+          // 5. Top-left / Top-right corners
+          { ...clampPos(margin, toastSafeTop), pref: 30 },
+          { ...clampPos(boxW - panelW - margin, toastSafeTop), pref: 30 }
+        ];
+
+        let best = candidates[0];
+        let bestScore = Infinity;
+
+        for (const c of candidates) {
+          const ax1 = c.x, ay1 = c.y, ax2 = c.x + panelW, ay2 = c.y + panelH;
+          const targetHit = overlapArea(ax1, ay1, ax2, ay2, zRect.l, zRect.t, zRect.r, zRect.b);
+          const playerHit = overlapArea(ax1, ay1, ax2, ay2, pRect.l, pRect.t, pRect.r, pRect.b);
+          // Heavily penalize hiding the player (especially when not yet at zone!) and hiding the target
+          const playerWeight = atZone ? 20 : 120;
+          const score = targetHit * 80 + playerHit * playerWeight + c.pref * 10;
+          if (score < bestScore) {
+            bestScore = score;
+            best = c;
+          }
+        }
+
+        elL3ZoneBox.style.left = `${Math.round(best.x)}px`;
+        elL3ZoneBox.style.top = `${Math.round(best.y)}px`;
       }
 
       function renderL3Station() {
