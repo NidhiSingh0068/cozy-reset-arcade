@@ -2629,6 +2629,27 @@
       });
 
       document.getElementById("btn-end-again").addEventListener("click", () => { SFX.click(); startLevel1(); });
+      function getWebsiteHomeUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get("home")) return params.get("home");
+          if (window.GAME_HOME_URL) return window.GAME_HOME_URL;
+        } catch (_) {}
+
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          try {
+            if (document.referrer) {
+              const refUrl = new URL(document.referrer);
+              if (refUrl.origin === window.location.origin && refUrl.href !== window.location.href) {
+                return refUrl.href;
+              }
+            }
+          } catch (_) {}
+          return window.location.origin + "/";
+        }
+        return null;
+      }
+
       function exitToMenu() {
         SFX.init();
         SFX.click();
@@ -2639,6 +2660,25 @@
         endModal.classList.remove("open");
         pauseModal.classList.remove("open");
         transModal.classList.remove("open");
+
+        const homeUrl = getWebsiteHomeUrl();
+        if (homeUrl) {
+          if (window.top === window.self) {
+            window.location.href = homeUrl;
+            return;
+          } else {
+            try {
+              const topOrigin = window.top.location.origin;
+              if (topOrigin === window.location.origin) {
+                window.top.location.href = homeUrl;
+                return;
+              }
+            } catch (_) {
+              // Cross-origin preview iframe — fall back cleanly to Start Menu
+            }
+          }
+        }
+
         pickRandomFlight();
         renderLeaderboards();
         updateGlobalHUD();
