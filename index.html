@@ -14,6 +14,8 @@
       --accent-hover: #c96247;
       --border: #e5ddd2;
       --ad-bg: #efeae2;
+      --coffee-bg: #ffdd00;
+      --coffee-text: #000000;
       --radius: 14px;
     }
 
@@ -49,7 +51,7 @@
       padding: 24px 16px 48px;
     }
 
-    /* Top Banner (Dummy Placeholder — swap for Ad code later) */
+    /* Top Banner */
     .channel-banner {
       background: linear-gradient(135deg, #3d405b 0%, #e07a5f 100%);
       color: #ffffff;
@@ -88,31 +90,19 @@
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
     }
 
-    /* Ad Placeholder Blocks */
+    /* Empty Ad Placeholder Blocks */
     .ad-slot {
       background: var(--ad-bg);
-      border: 1px dashed #c8bfb2;
       border-radius: var(--radius);
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
       margin-bottom: 24px;
     }
     .ad-sidebar {
       width: 100%;
       min-height: 250px;
-      padding: 16px;
     }
     .ad-inline {
       grid-column: 1 / -1;
       min-height: 100px;
-      padding: 16px;
       margin-bottom: 0;
     }
 
@@ -199,11 +189,31 @@
       pointer-events: none;
     }
 
+    /* Buy Me a Coffee Button */
+    .btn-coffee {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coffee-bg);
+      color: var(--coffee-text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-coffee:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
       font-size: 0.85rem;
-      padding: 24px 16px;
+      padding: 28px 16px;
       border-top: 1px solid var(--border);
       background: var(--surface);
     }
@@ -217,7 +227,7 @@
   </header>
 
   <main class="container">
-    <!-- Top Banner (replace with AdSense snippet later) -->
+    <!-- Top Banner -->
     <section class="channel-banner" id="ad-top-banner" aria-label="Sit Relax Reset">
       <div class="banner-text">
         <h2>✨ Sit Relax Reset</h2>
@@ -250,10 +260,8 @@
           </div>
         </article>
 
-        <!-- In-feed Ad Slot between rows -->
-        <div class="ad-slot ad-inline" id="ad-in-feed">
-          Ad Space — In-Feed Banner
-        </div>
+        <!-- In-feed Ad Slot (empty) -->
+        <div class="ad-slot ad-inline" id="ad-in-feed"></div>
 
         <!-- Game 3: Coming Soon Placeholder -->
         <article class="game-card">
@@ -267,20 +275,19 @@
 
       </section>
 
-      <!-- Sidebar Ad Column -->
+      <!-- Sidebar Ad Column (empty) -->
       <aside aria-label="Sponsored">
-        <div class="ad-slot ad-sidebar" id="ad-sidebar-1">
-          Ad Space — Sidebar (300×250)
-        </div>
-        <div class="ad-slot ad-sidebar" id="ad-sidebar-2">
-          Ad Space — Sidebar (300×250)
-        </div>
+        <div class="ad-slot ad-sidebar" id="ad-sidebar-1"></div>
+        <div class="ad-slot ad-sidebar" id="ad-sidebar-2"></div>
       </aside>
     </div>
   </main>
 
   <footer>
-    © 2026 Cozy Reset Arcade · Built for quick cozy breaks
+    <a class="btn-coffee" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer">
+      ☕ Buy Me a Coffee
+    </a>
+    <p>© 2026 Cozy Reset Arcade · Built for quick cozy breaks</p>
   </footer>
 
 </body>
