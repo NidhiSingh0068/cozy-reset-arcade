@@ -49,201 +49,38 @@
       padding: 24px 16px 48px;
     }
 
-    /* Ad Placeholder Blocks */
-    .ad-slot {
-      background: var(--ad-bg);
-      border: 1px dashed #c8bfb2;
+    /* Top Banner (Dummy Placeholder — swap for Ad code later) */
+    .channel-banner {
+      background: linear-gradient(135deg, #3d405b 0%, #e07a5f 100%);
+      color: #ffffff;
       border-radius: var(--radius);
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      padding: 24px 28px;
       margin-bottom: 24px;
-    }
-    .ad-banner {
-      width: 100%;
-      min-height: 90px; /* Standard Leaderboard / Responsive Banner */
-      padding: 12px;
-    }
-    .ad-sidebar {
-      width: 100%;
-      min-height: 250px; /* Standard 300x250 Medium Rectangle */
-      padding: 16px;
-    }
-    .ad-inline {
-      grid-column: 1 / -1;
-      min-height: 100px;
-      padding: 16px;
-      margin-bottom: 0;
-    }
-
-    /* Main Layout (Games + Sidebar Ad on Desktop) */
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-    @media (min-width: 900px) {
-      .layout {
-        grid-template-columns: 1fr 300px;
-        align-items: start;
-      }
-    }
-
-    /* Games Grid */
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .game-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 8px 20px rgba(44, 40, 37, 0.08);
+    }
+    .banner-text h2 {
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+    .banner-text p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+    .banner-cta {
+      background: #ffffff;
+      color: #3d405b;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      white-space: nowrap;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .game-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(44, 40, 37, 0.08);
-    }
-
-    .game-thumb {
-      height: 140px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      background: linear-gradient(135deg, #f3e8d8, #e6dfd3);
-    }
-
-    .game-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .game-body h2 {
-      font-size: 1.15rem;
-      margin-bottom: 6px;
-    }
-    .game-body p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 16px;
-      flex: 1;
-    }
-
-    .btn-start {
-      display: inline-block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      padding: 11px 16px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    .btn-start:hover {
-      background: var(--accent-hover);
-    }
-    .btn-disabled {
-      background: #cfc6ba;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 24px 16px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <h1>Cozy Reset Arcade</h1>
-    <p>Pick a quick game to unwind and reset your mind.</p>
-  </header>
-
-  <main class="container">
-    <!-- Top Banner Ad Slot (replace contents with AdSense snippet later) -->
-    <div class="ad-slot ad-banner" id="ad-top-banner">
-      Ad Space — Top Banner (728×90 / Responsive)
-    </div>
-
-    <div class="layout">
-      <!-- Game Cards Section -->
-      <section class="games-grid" aria-label="Games">
-
-        <!-- Game 1: Active -->
-        <article class="game-card">
-          <div class="game-thumb">✈️</div>
-          <div class="game-body">
-            <h2>Vacation Airport Luggage Rush</h2>
-            <p>Pack your essentials, balance the weight, and beat the clock to catch your flight.</p>
-            <a class="btn-start" href="luggage-rush.html">Start Game</a>
-          </div>
-        </article>
-
-        <!-- Game 2: Coming Soon Placeholder -->
-        <article class="game-card">
-          <div class="game-thumb">🍵</div>
-          <div class="game-body">
-            <h2>Game 2 (Coming Soon)</h2>
-            <p>Add your next cozy game here when it's ready.</p>
-            <a class="btn-start btn-disabled" href="#">Coming Soon</a>
-          </div>
-        </article>
-
-        <!-- In-feed Ad Slot between rows -->
-        <div class="ad-slot ad-inline" id="ad-in-feed">
-          Ad Space — In-Feed Banner
-        </div>
-
-        <!-- Game 3: Coming Soon Placeholder -->
-        <article class="game-card">
-          <div class="game-thumb">🧩</div>
-          <div class="game-body">
-            <h2>Game 3 (Coming Soon)</h2>
-            <p>Add your next cozy game here when it's ready.</p>
-            <a class="btn-start btn-disabled" href="#">Coming Soon</a>
-          </div>
-        </article>
-
-      </section>
-
-      <!-- Sidebar Ad Column -->
-      <aside aria-label="Sponsored">
-        <div class="ad-slot ad-sidebar" id="ad-sidebar-1">
-          Ad Space — Sidebar (300×250)
-        </div>
-        <div class="ad-slot ad-sidebar" id="ad-sidebar-2">
-          Ad Space — Sidebar (300×250)
-        </div>
-      </aside>
-    </div>
-  </main>
-
-  <footer>
-    © 2026 Cozy Reset Arcade · Built for quick cozy breaks
-  </footer>
-
-</body>
-</html>
+    .banner-cta:hover
