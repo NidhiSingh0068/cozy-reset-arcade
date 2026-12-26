@@ -100,6 +100,11 @@
       width: 100%;
       min-height: 250px;
     }
+    .ad-inline {
+      grid-column: 1 / -1;
+      min-height: 100px;
+      margin-bottom: 0;
+    }
 
     /* Main Layout (Games + Sidebar Ad on Desktop) */
     .layout {
@@ -240,4 +245,50 @@
           <div class="game-thumb">✈️</div>
           <div class="game-body">
             <h2>Vacation Airport Luggage Rush</h2>
-            <p>Pack your essentials, balance
+            <p>Pack your essentials, balance the weight, and beat the clock to catch your flight.</p>
+            <a class="btn-start" href="luggage-rush.html">Start Game</a>
+          </div>
+        </article>
+
+        <!-- Game 2: Coming Soon Placeholder -->
+        <article class="game-card">
+          <div class="game-thumb">🍵</div>
+          <div class="game-body">
+            <h2>Game 2 (Coming Soon)</h2>
+            <p>More Fun Coming</p>
+            <a class="btn-start btn-disabled" href="#">Coming Soon</a>
+          </div>
+        </article>
+
+        <!-- In-feed Ad Slot (empty) -->
+        <div class="ad-slot ad-inline" id="ad-in-feed"></div>
+
+        <!-- Game 3: Coming Soon Placeholder -->
+        <article class="game-card">
+          <div class="game-thumb">🧩</div>
+          <div class="game-body">
+            <h2>Game 3 (Coming Soon)</h2>
+            <p>More Fun Coming</p>
+            <a class="btn-start btn-disabled" href="#">Coming Soon</a>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Sidebar Ad Column (empty) -->
+      <aside aria-label="Sponsored">
+        <div class="ad-slot ad-sidebar" id="ad-sidebar-1"></div>
+        <div class="ad-slot ad-sidebar" id="ad-sidebar-2"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <a class="btn-coffee" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer">
+      ☕ Buy Me a Coffee
+    </a>
+    <p>© 2026 Cozy Reset Arcade · Built for quick cozy breaks</p>
+  </footer>
+
+</body>
+</html>
