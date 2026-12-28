@@ -32,7 +32,7 @@
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 18px 24px;
+      padding: 18px 24px 20px;
       text-align: center;
     }
     header h1 {
@@ -43,6 +43,38 @@
       color: var(--muted);
       font-size: 0.95rem;
       margin-top: 4px;
+    }
+
+    /* Top Buy Me a Coffee Support Area */
+    .coffee-support {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-coffee {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coffee-bg);
+      color: var(--coffee-text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 9px 20px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-coffee:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    }
+    .coffee-note {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 0;
     }
 
     .container {
@@ -189,31 +221,11 @@
       pointer-events: none;
     }
 
-    /* Buy Me a Coffee Button */
-    .btn-coffee {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--coffee-bg);
-      color: var(--coffee-text);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 10px 20px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .btn-coffee:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
-    }
-
     footer {
       text-align: center;
       color: var(--muted);
       font-size: 0.85rem;
-      padding: 28px 16px;
+      padding: 24px 16px;
       border-top: 1px solid var(--border);
       background: var(--surface);
     }
@@ -224,6 +236,12 @@
   <header>
     <h1>Cozy Reset Arcade</h1>
     <p>Pick a quick game to unwind and reset your mind.</p>
+    <div class="coffee-support">
+      <a class="btn-coffee" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer">
+        ☕ Buy Me a Coffee
+      </a>
+      <p class="coffee-note">Enjoying the games? Your support helps me build more cozy games like this!</p>
+    </div>
   </header>
 
   <main class="container">
@@ -284,9 +302,6 @@
   </main>
 
   <footer>
-    <a class="btn-coffee" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer">
-      ☕ Buy Me a Coffee
-    </a>
     <p>© 2026 Cozy Reset Arcade · Built for quick cozy breaks</p>
   </footer>
 
