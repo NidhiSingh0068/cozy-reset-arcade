@@ -114,6 +114,8 @@
       font-size: 0.9rem;
       padding: 10px 20px;
       border-radius: 999px;
+      border: none;
+      cursor: pointer;
       white-space: nowrap;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
@@ -229,6 +231,126 @@
       border-top: 1px solid var(--border);
       background: var(--surface);
     }
+
+    /* Social Follow / Subscribe Popup Modal */
+    .social-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 40, 37, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .social-modal-backdrop.open {
+      display: flex;
+    }
+    .social-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 400px;
+      padding: 22px;
+      box-shadow: 0 20px 44px rgba(44, 40, 37, 0.22);
+      position: relative;
+    }
+    .social-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .social-modal-header h3 {
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+    .social-close-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .social-close-btn:hover {
+      background: var(--border);
+    }
+    .social-modal-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+    .social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .social-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .social-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .social-icon.twitter { background: #111827; }
+    .social-icon.instagram { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+    .social-icon.youtube { background: #ff0000; }
+    .social-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .social-handle {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .social-action-btn {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      color: #ffffff;
+      white-space: nowrap;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .social-action-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .social-action-btn.twitter { background: #111827; }
+    .social-action-btn.instagram { background: #dd2a7b; }
+    .social-action-btn.youtube { background: #dc2626; }
   </style>
 </head>
 <body>
@@ -251,7 +373,7 @@
         <h2>✨ Sit Relax Reset</h2>
         <p>Take a breather with bite-sized cozy games, updates, and relaxing resets.</p>
       </div>
-      <a class="banner-cta" href="#" target="_blank" rel="noopener noreferrer">Subscribe / Follow</a>
+      <button class="banner-cta" id="btn-open-socials" type="button">Subscribe / Follow</button>
     </section>
 
     <div class="layout">
@@ -304,6 +426,74 @@
   <footer>
     <p>© 2026 Cozy Reset Arcade · Built for quick cozy breaks</p>
   </footer>
+
+  <!-- Social Follow / Subscribe Popup Modal -->
+  <div class="social-modal-backdrop" id="social-modal" role="dialog" aria-modal="true" aria-labelledby="social-modal-title">
+    <div class="social-modal">
+      <div class="social-modal-header">
+        <h3 id="social-modal-title">✨ Connect with Sit Relax Reset</h3>
+        <button class="social-close-btn" id="btn-close-socials" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="social-modal-sub">Stay in the loop for new cozy games, updates, and relaxing breaks.</p>
+
+      <div class="social-list">
+        <div class="social-row">
+          <div class="social-info">
+            <span class="social-icon twitter" aria-hidden="true">𝕏</span>
+            <div>
+              <div class="social-name">Twitter</div>
+              <div class="social-handle">@cozyresetarcade</div>
+            </div>
+          </div>
+          <a class="social-action-btn twitter" href="https://twitter.com/cozyresetarcade" target="_blank" rel="noopener noreferrer">Follow</a>
+        </div>
+
+        <div class="social-row">
+          <div class="social-info">
+            <span class="social-icon instagram" aria-hidden="true">📸</span>
+            <div>
+              <div class="social-name">Instagram</div>
+              <div class="social-handle">@cozyresetarcade</div>
+            </div>
+          </div>
+          <a class="social-action-btn instagram" href="https://instagram.com/cozyresetarcade" target="_blank" rel="noopener noreferrer">Follow</a>
+        </div>
+
+        <div class="social-row">
+          <div class="social-info">
+            <span class="social-icon youtube" aria-hidden="true">▶</span>
+            <div>
+              <div class="social-name">YouTube</div>
+              <div class="social-handle">@cozyresetarcade</div>
+            </div>
+          </div>
+          <a class="social-action-btn youtube" href="https://youtube.com/@cozyresetarcade" target="_blank" rel="noopener noreferrer">Subscribe</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const socialModal = document.getElementById("social-modal");
+    const openBtn = document.getElementById("btn-open-socials");
+    const closeBtn = document.getElementById("btn-close-socials");
+
+    openBtn.addEventListener("click", () => {
+      socialModal.classList.add("open");
+    });
+
+    closeBtn.addEventListener("click", () => {
+      socialModal.classList.remove("open");
+    });
+
+    socialModal.addEventListener("click", (e) => {
+      if (e.target === socialModal) socialModal.classList.remove("open");
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") socialModal.classList.remove("open");
+    });
+  </script>
 
 </body>
 </html>
